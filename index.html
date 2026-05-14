@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happyy Birthday Baby Khiea</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #001f4d, #003b8f, #005bea);
+    overflow-x:hidden;
+    color:white;
+}
+
+/* Floating Hearts */
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:#ffd700;
+    animation: floatUp linear infinite;
+    opacity:0.8;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) scale(0.5);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:rgba(0,0,0,0.85);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:1000;
+}
+
+.popup-box{
+    background:rgba(255,255,255,0.1);
+    padding:40px;
+    border-radius:25px;
+    backdrop-filter: blur(10px);
+    text-align:center;
+    box-shadow:0 0 30px rgba(255,215,0,0.4);
+    animation:fadeIn 1.5s ease;
+}
+
+.popup-box h2{
+    color:#ffd700;
+    font-size:2rem;
+    margin-bottom:30px;
+    text-shadow:0 0 10px #ffd700;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+button{
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes-btn{
+    background:#ffd700;
+    color:#002b5c;
+}
+
+.yes-btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px #ffd700;
+}
+
+.no-btn{
+    background:white;
+    color:#002b5c;
+    position:relative;
+}
+
+.no-btn:hover{
+    transform:translateX(120px);
+}
+
+/* Birthday Card */
+.container{
+    min-height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:50px 20px;
+}
+
+.card{
+    width:90%;
+    max-width:750px;
+    background:rgba(255,255,255,0.1);
+    border-radius:25px;
+    padding:40px;
+    backdrop-filter: blur(12px);
+    box-shadow:0 0 30px rgba(255,215,0,0.3);
+    border:1px solid rgba(255,255,255,0.2);
+    animation:fadeIn 2s ease;
+}
+
+h1{
+    text-align:center;
+    font-size:3rem;
+    color:#ffd700;
+    margin-bottom:25px;
+    text-shadow:0 0 15px #ffd700;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #ffd700;
+    }
+    to{
+        text-shadow:0 0 25px #ffea00;
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.letter{
+    font-size:1.2rem;
+    line-height:2;
+    text-align:justify;
+    color:white;
+}
+
+.highlight{
+    color:#ffd700;
+    font-weight:bold;
+}
+
+.footer{
+    margin-top:40px;
+    text-align:center;
+    font-size:1.3rem;
+    color:#ffd700;
+}
+
+/* Scrollable */
+.spacer{
+    height:100vh;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+@media(max-width:600px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .letter{
+        font-size:1rem;
+    }
+
+    .popup-box h2{
+        font-size:1.5rem;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Animated Hearts -->
+<div class="hearts">
+    <div class="heart" style="left:10%; animation-duration:7s; font-size:25px;">💛</div>
+    <div class="heart" style="left:20%; animation-duration:9s; font-size:35px;">💛</div>
+    <div class="heart" style="left:35%; animation-duration:6s; font-size:20px;">💛</div>
+    <div class="heart" style="left:50%; animation-duration:10s; font-size:40px;">💛</div>
+    <div class="heart" style="left:65%; animation-duration:8s; font-size:28px;">💛</div>
+    <div class="heart" style="left:75%; animation-duration:11s; font-size:32px;">💛</div>
+    <div class="heart" style="left:90%; animation-duration:7s; font-size:24px;">💛</div>
+</div>
+
+<!-- Open Letter Popup -->
+<div class="popup" id="popup">
+
+    <div class="popup-box">
+        <h2>😊 💛 Open The Birthday Letter? 💛 😊</h2>
+
+        <div class="buttons">
+            <button class="yes-btn" onclick="openLetter()">
+                Yes 😊
+            </button>
+
+            <button class="no-btn">
+                No 😢
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<!-- Birthday Card -->
+<div class="container" id="letterContainer">
+
+    <div class="card">
+
+        <h1>🎉 Happyy Birthday Baby Khiea 🎂</h1>
+
+        <div class="letter">
+
+           Happyyyyy birthdayyyyyy babyyy khiea koo 
+I hopeee naaaa lumakiii kaaa ng mabutiii at wagg maginggg pasawayyy kilaa titaa kahitt anongg sama ng loob mooo, anditoooo akooo palagiiii para sayoooo kunggg kaylangan mokooo nanditoo akoo paraaa tulungannn kaa labbbbb na labbb 🫶🏻  kitaaaa tanndaan mooo yannn. Anddd sanaaaa di mokooo iwannn kahit anong mangyari satinng dalawa kahit lagi kang galit sakennn hehehe 🥹🥹 at dikooo kayaaa iwannn kaaa pati kung akala mo galit ako di akoo nagagalit sayo dikooo kayang magalitt sayoo tampoo langg pwedee pa kaseeee mahalll kitaaa alammm mo namannn siguro po yan pati ayokoo maginggg saddd ikawww, babyy kitaa ihhh dapatt alwayss po tayoo happyyy. swertee kooona ngaa sayooo ehhh kasiii gandaaa gandaaa andd cuteeee cuteeee mo paaaa tass matalinoo paa eto koo mabaitt lang 😆😆 patii partt kana ng buhay ko eh 🥹🥹, tas pag butihinnn mo rinn pag aarall moo babyyy maintainn mo lang yong gradee moo paraaa maging happyyy silaa titaa sayooo, Ginagawaa ko tongg letter or  ewann dikoo alam kung letter pero first time ko mag gawa neto sa may birthday and sa babyy kopa, pero ayun sigee letter koto paraa sa iyong birthday,  taposs kumainnn ka nggg maramiiii at wagg lagiii pancit canton hindii kasi maganda sa kalusugan mo yan athletic ka pa namann tapos lagi ka inomm ng water stayy hydrated stayyy safeee narinnn. Pero diko na alam nararamdaman ko habangg ginagawa koto pero sana magets mo mga sinasabi kopo and sanaa wag kanaaa mahiyaa sakinn kapag galit ka sabihinn mona sakin 😁😁 nahihirapan ako hulaan kung nag tatampo ba ikaw or galit or sad i dont knoww eh , and iintayinn kita na sagutin moko kahit ilang taonn payannn gagawin ko best ko paraa sayoo langg heheh. eto lang yong paraan para maregaluhan kitaaa eh gumugulo sa utak ko kagabi diko alam kung anong reregalo ko sayo btw ginagawa kotong letter ngayong may 9 2026 2:13pm nag start ako diko alam kung anong date ako matatapos. Nong linggo di akoo masyadong nakapag chat kasi nag grigrind ako at nag boubounty hunt sa blox fruitt, taposs nandito pa yong mga kaklase ni kuyaa naka tambay, kayaaaa sorryyyyy naaaa babyyy koooo 🥺 🙏🏻🙏🏻 pag nag laroo kasii akoo diko tinigilan hanggat di ako lumalakas ih sorryyyyy ulittt babyyyy.
+
+            Tandaan moto babyyy :
+            <span class="highlight">
+                mahalll naa mahall kitaa!! Iloveeeeyouuusooomuchhhh!!! Ikaww anggg pinaka malaki kong blessing sa buhayy koo 🥹🥹 imiissssyouusomuchhh babyyyy koo!!! Mwahhhhh!!! mwahhhh!!! mwahhhhh!! 😘😘😘😘 , Ayunn langgg sanaaa na appreciate motong letter para sayo.
+            </span>
+
+            Enjoy every second of your special day, Baby Khiea 💛✨
+
+        </div>
+
+        <div class="footer">
+            Forever Yours 💛
+        </div>
+
+    </div>
+
+</div>
+
+<div class="spacer"></div>
+
+<script>
+function openLetter(){
+    document.getElementById("popup").style.display = "none";
+    document.getElementById("letterContainer").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
